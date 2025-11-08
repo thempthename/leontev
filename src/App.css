@@ -1,0 +1,835 @@
+/* =============================================================================
+   GLOBAL STYLES AND VARIABLES
+   ============================================================================= */
+
+:root {
+  --teal-primary: #0f766e;
+  --teal-secondary: rgba(13, 148, 136, 0.7);
+  --teal-50: #f0fdfa;
+  --teal-100: #ccfbf1;
+  --teal-200: #99f6e4;
+  --teal-300: #5eead4;
+  --teal-400: #2dd4bf;
+  --teal-500: #14b8a6;
+  --teal-600: #0d9488;
+  --teal-700: #0f766e;
+  --teal-800: #115e59;
+  --teal-900: #134e4a;
+
+  --sky-500: rgba(14, 165, 233, 0.5);
+
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  --red-50: #fef2f2;
+  --red-400: #f87171;
+  --red-800: #991b1b;
+
+  --yellow-50: #fefce8;
+  --yellow-400: #facc15;
+  --yellow-800: #854d0e;
+
+  --blue-50: #eff6ff;
+  --blue-400: #60a5fa;
+  --blue-800: #1e40af;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", sans-serif;
+  background-color: var(--slate-50);
+  color: var(--slate-800);
+  line-height: 1.6;
+}
+
+/* =============================================================================
+   LAYOUT AND CONTAINER STYLES
+   ============================================================================= */
+
+.app-container {
+  background-color: var(--slate-50);
+  color: var(--slate-800);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    sans-serif;
+}
+
+.main-container {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  .main-container {
+    padding: 1rem;
+  }
+}
+
+/* =============================================================================
+   HEADER AND NAVIGATION STYLES
+   ============================================================================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  background-color: white;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  z-index: 10;
+  width: 100%;
+}
+
+.nav-container {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--teal-800);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .nav-title {
+    font-size: 1.25rem;
+  }
+}
+
+.nav-buttons-container {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+@media (max-width: 768px) {
+  .nav-buttons-container {
+    gap: 0.5rem;
+  }
+}
+
+.nav-button {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  white-space: nowrap;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .nav-button {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+.nav-button-active {
+  border-bottom: 2px solid var(--teal-600);
+  color: var(--teal-700);
+  font-weight: 600;
+}
+
+.nav-button-inactive {
+  color: var(--slate-600);
+}
+
+.nav-button-inactive:hover {
+  color: var(--teal-600);
+  border-bottom: 2px solid var(--teal-300);
+}
+
+/* =============================================================================
+   CONTENT SECTION STYLES
+   ============================================================================= */
+
+.section-content {
+  margin-bottom: 2rem;
+}
+
+.content-space {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.content-card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .content-card {
+    padding: 1.5rem;
+  }
+}
+
+.content-title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: var(--teal-700);
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .content-title {
+    font-size: 1.5rem;
+  }
+}
+
+.content-text {
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .content-text {
+    font-size: 1rem;
+  }
+}
+
+/* =============================================================================
+   HIGHLIGHT BOX STYLES
+   ============================================================================= */
+
+.highlight-box {
+  background-color: var(--teal-50);
+  border-left: 4px solid var(--teal-400);
+  padding: 1.25rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+}
+
+.highlight-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--teal-800);
+  margin-bottom: 0.5rem;
+}
+
+.highlight-text {
+  color: var(--slate-700);
+}
+
+/* =============================================================================
+   GRID LAYOUTS
+   ============================================================================= */
+
+.grid-1-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-2-col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.grid-3-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .grid-3-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* =============================================================================
+   FLEX LAYOUTS
+   ============================================================================= */
+
+.flex-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .flex-row {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+.flex-item {
+  text-align: center;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.flex-icon {
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.flex-text {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.arrow {
+  font-size: 2.25rem;
+  color: var(--teal-500);
+  font-weight: bold;
+}
+
+.arrow-mobile {
+  font-size: 2.25rem;
+  color: var(--teal-500);
+  font-weight: bold;
+}
+
+@media (min-width: 768px) {
+  .arrow-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .arrow {
+    display: none;
+  }
+}
+
+/* =============================================================================
+   CALCULATOR COMPONENT STYLES
+   ============================================================================= */
+
+.calculator-space {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.control-panel {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--teal-800);
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--slate-700);
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  color: var(--slate-500);
+  margin-bottom: 0.5rem;
+}
+
+.matrix-container {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--slate-50);
+  border-radius: 0.5rem;
+  border: 1px solid var(--slate-200);
+}
+
+.matrix-label {
+  text-align: center;
+  font-size: 1.125rem;
+  font-family: "Courier New", monospace;
+}
+
+.matrix-values {
+  font-size: 1.125rem;
+  font-family: "Courier New", monospace;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.input-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--slate-600);
+}
+
+.input-field {
+  margin-top: 0.25rem;
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--slate-300);
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+  border-color: var(--teal-500);
+}
+
+.calculate-button {
+  width: 100%;
+  background-color: var(--teal-600);
+  color: white;
+  font-weight: bold;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.calculate-button:hover {
+  background-color: var(--teal-700);
+}
+
+.results-container {
+  margin-top: 0.5rem;
+  padding: 1rem;
+  background-color: var(--teal-50);
+  border-radius: 0.5rem;
+  border: 1px solid var(--teal-200);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.result-label {
+  font-weight: 500;
+  color: var(--slate-700);
+}
+
+.result-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--teal-700);
+}
+
+/* =============================================================================
+   CHART COMPONENT STYLES
+   ============================================================================= */
+
+.chart-container {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.chart-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--teal-800);
+  margin-bottom: 1rem;
+}
+
+.chart-canvas-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.chart-note {
+  font-size: 0.875rem;
+  color: var(--slate-600);
+  margin-top: 1rem;
+  text-align: center;
+  font-style: italic;
+}
+
+/* =============================================================================
+   FEATURE CARD STYLES
+   ============================================================================= */
+
+.feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--slate-50);
+  border-radius: 0.5rem;
+  border: 1px solid var(--slate-200);
+}
+
+.feature-icon {
+  font-size: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.feature-content h4 {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.feature-content p {
+  font-size: 0.875rem;
+}
+
+/* =============================================================================
+   LIMITATION CARD STYLES
+   ============================================================================= */
+
+.limitation-card {
+  padding: 1.25rem;
+  border-left: 4px solid;
+  border-radius: 0 0.5rem 0.5rem 0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.limitation-red {
+  background-color: var(--red-50);
+  border-left-color: var(--red-400);
+}
+
+.limitation-yellow {
+  background-color: var(--yellow-50);
+  border-left-color: var(--yellow-400);
+}
+
+.limitation-blue {
+  background-color: var(--blue-50);
+  border-left-color: var(--blue-400);
+}
+
+.limitation-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.limitation-title-red {
+  color: var(--red-800);
+}
+
+.limitation-title-yellow {
+  color: var(--yellow-800);
+}
+
+.limitation-title-blue {
+  color: var(--blue-800);
+}
+
+/* =============================================================================
+   FOOTER STYLES
+   ============================================================================= */
+
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--slate-500);
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--slate-200);
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+   ============================================================================= */
+
+.text-center {
+  text-align: center;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+}
+
+.font-bold {
+  font-weight: bold;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.leading-relaxed {
+  line-height: 1.625;
+}
+
+.list-disc {
+  list-style-type: disc;
+}
+
+.list-inside {
+  list-style-position: inside;
+}
+
+.space-y-1 > * + * {
+  margin-top: 0.25rem;
+}
+
+.space-y-2 > * + * {
+  margin-top: 0.5rem;
+}
+
+.space-y-3 > * + * {
+  margin-top: 0.75rem;
+}
+
+.space-y-4 > * + * {
+  margin-top: 1rem;
+}
+
+.space-y-5 > * + * {
+  margin-top: 1.25rem;
+}
+
+.space-y-6 > * + * {
+  margin-top: 1.5rem;
+}
+
+.pl-5 {
+  padding-left: 1.25rem;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+/* =============================================================================
+   TITLE PAGE STYLES
+   ============================================================================= */
+
+.title-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--teal-600) 0%, var(--teal-800) 100%);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+
+.title-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title-main {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .title-main {
+    font-size: 2.5rem;
+  }
+}
+
+.title-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+@media (max-width: 768px) {
+  .title-subtitle {
+    font-size: 1.25rem;
+  }
+}
+
+.title-description {
+  font-size: 1.125rem;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+  opacity: 0.8;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.start-button {
+  background-color: white;
+  color: var(--teal-700);
+  font-size: 1.125rem;
+  font-weight: bold;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+  background-color: var(--teal-50);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+  max-width: 1000px;
+}
+
+.feature-item {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.feature-text {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+/* Animation for title page */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title-animate {
+  animation: fadeInUp 0.8s ease-out;
+}
+.ppp {
+  font-size: 50px;
+}

@@ -1,0 +1,26 @@
+/* src/App.css */
+
+/* Tailwind asosiy direktivalari */
+@import "tailwindcss/preflight";
+@tailwind utilities;
+@tailwind utilities;
+
+/* Custom font */
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Chart.js konteyner uslublari */
+.chart-container {
+  position: relative;
+  height: 40vh; /* Responsive height */
+  min-height: 300px;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .chart-container {
+    height: 100%; /* Fill the flex container on desktop */
+    min-height: 450px;
+  }
+}
